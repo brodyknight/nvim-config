@@ -46,6 +46,8 @@ return {
           "svelte",
           "powershell_es",
           "lemminx",
+          "clangd",
+          "gitlab_ci_ls"
         },
         handlers = {
           function(server_name) -- default handler (optional)
@@ -111,7 +113,8 @@ return {
         "shfmt",
         "ansible-lint",
         "xmlformatter",
-        "prettierd"
+        "prettierd",
+        "clang-format",
       }
     }
   },

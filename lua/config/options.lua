@@ -50,3 +50,9 @@ opt.timeoutlen = 300            -- Time to wait for a mapped sequence to complet
 opt.completeopt = "menuone,noselect" -- Better completion experience
 opt.mouse = "a"                 -- Enable mouse mode
 
+-- Filetypes
+vim.filetype.add({
+  pattern = {
+    ['%.gitlab%-ci%.ya?ml'] = 'yaml.gitlab',
+  },
+})
