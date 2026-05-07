@@ -1,22 +1,18 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  event = { "BufReadPost", "BufNewFile" },
-  cmd = {
-    "TSInstall",
-    "TSBufEnable",
-    "TSBufDisable",
-    "TSModuleInfo"
-  },
-  opts = {
-    ensure_installed = { "lua", "terraform", "hcl", "markdown", "markdown_inline", "go" },
-    sync_install = false, -- synchronous installations
-    auto_install = true,
+  branch = "main",
+  lazy = false,
+  build = ":TSUpdate",
+  config = function()
+    -- markdown / markdown_inline are bundled with nvim 0.10+, no need to install.
+    require("nvim-treesitter").install({
+      "lua", "terraform", "hcl", "go", "c",
+    })
 
-    highlight = {
-      enable = true,
-      use_languagetree = true
-    },
-
-    indent = { enable = true },
-  }
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
+  end,
 }
