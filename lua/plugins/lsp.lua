@@ -47,7 +47,9 @@ return {
           "powershell_es",
           "lemminx",
           "clangd",
-          "gitlab_ci_ls"
+          "gitlab_ci_ls",
+          "postgres_lsp",
+          "templ"
         },
         handlers = {
           function(server_name) -- default handler (optional)
@@ -115,6 +117,7 @@ return {
         "xmlformatter",
         "prettierd",
         "clang-format",
+        "pgformatter",
       }
     }
   },
