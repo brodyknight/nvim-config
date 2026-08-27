@@ -25,6 +25,35 @@ return {
 
       require("fidget").setup({})
       require("mason").setup()
+
+      -- mason-lspconfig v2 enables each installed server with vim.lsp.enable().
+      -- Set server options with vim.lsp.config() before that happens.
+      vim.lsp.config("*", {
+        capabilities = capabilities,
+      })
+      vim.lsp.config("lua_ls", {
+        settings = {
+          Lua = {
+            diagnostics = {
+              globals = { "vim" }, -- Recognise 'vim' global
+            },
+            workspace = {
+              library = vim.api.nvim_get_runtime_file("", true),
+              checkThirdParty = false,
+            },
+            telemetry = {
+              enable = false,
+            },
+          },
+        },
+      })
+      vim.lsp.config("terraformls", {
+        cmd = { "terraform-ls", "serve", "2>/dev/null" }, -- Suppress stderr
+      })
+      vim.lsp.config("pyright", {
+        root_markers = { "pyproject.toml", "setup.py", ".git" },
+      })
+
       require("mason-lspconfig").setup({
         automatic_installation = true,
         ensure_installed = {
@@ -43,51 +72,12 @@ return {
           "svelte",
           "ansiblels",
           "jsonls",
-          "svelte",
           "powershell_es",
           "lemminx",
           "clangd",
           "gitlab_ci_ls",
           "postgres_lsp",
           "templ"
-        },
-        handlers = {
-          function(server_name) -- default handler (optional)
-            require("lspconfig")[server_name].setup({
-              capabilities = capabilities,
-            })
-          end,
-          ["lua_ls"] = function()
-            require("lspconfig").lua_ls.setup({
-              capabilities = capabilities,
-              settings = {
-                Lua = {
-                  diagnostics = {
-                    globals = { "vim" }, -- Recognise 'vim' global
-                  },
-                  workspace = {
-                    library = vim.api.nvim_get_runtime_file("", true),
-                    checkThirdParty = false,
-                  },
-                  telemetry = {
-                    enable = false,
-                  },
-                },
-              },
-            })
-          end,
-          ["terraformls"] = function()
-            require("lspconfig").terraformls.setup({
-              capabilities = capabilities,
-              cmd = { "terraform-ls", "serve", "2>/dev/null" }, -- Suppress stderr
-            })
-          end,
-          ["pyright"] = function()
-            require("lspconfig").pyright.setup({
-              capabilities = capabilities,
-              root_dir = require("lspconfig.util").root_pattern("pyproject.toml", "setup.py", ".git"),
-            })
-          end,
         },
       })
 
