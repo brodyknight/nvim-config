@@ -29,3 +29,15 @@ map("n", "<leader>tt", ":lua require('toggle-checkbox').toggle()<CR>")
 
 -- nvim-tree.lua
 map("n", "<leader>\\", "<cmd>ToggleTerm<cr>", { desc = "Toggle terminal" })
+
+-- window navigation
+map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
+map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
+map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
+map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+
+-- window navigation from a terminal window
+map("t", "<C-h>", [[<Cmd>wincmd h<CR>]], { desc = "Go to left window" })
+map("t", "<C-j>", [[<Cmd>wincmd j<CR>]], { desc = "Go to lower window" })
+map("t", "<C-k>", [[<Cmd>wincmd k<CR>]], { desc = "Go to upper window" })
+map("t", "<C-l>", [[<Cmd>wincmd l<CR>]], { desc = "Go to right window" })
