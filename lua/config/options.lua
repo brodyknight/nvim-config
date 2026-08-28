@@ -56,3 +56,19 @@ vim.filetype.add({
     ['%.gitlab%-ci%.ya?ml'] = 'yaml.gitlab',
   },
 })
+
+-- Highlights
+-- Make line numbers 50% white (#808080). Keep CursorLineNr as the colorscheme sets it.
+-- Apply now and again after each colorscheme change.
+-- The colorscheme loads before this file, so the first call is necessary.
+local function set_line_number_highlights()
+  for _, group in ipairs({ "LineNr", "LineNrAbove", "LineNrBelow" }) do
+    vim.api.nvim_set_hl(0, group, { fg = "#808080" })
+  end
+end
+
+set_line_number_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("user_highlights", { clear = true }),
+  callback = set_line_number_highlights,
+})
