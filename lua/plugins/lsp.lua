@@ -108,6 +108,7 @@ return {
         "prettierd",
         "clang-format",
         "pgformatter",
+        "taplo",
       }
     }
   },

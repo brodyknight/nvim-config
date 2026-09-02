@@ -11,6 +11,7 @@ return {
       c = { "clang-format" },
       yaml = { "prettierd" },
       sql = { "pg_format" },
+      toml = { "taplo" },
     },
   },
 }
