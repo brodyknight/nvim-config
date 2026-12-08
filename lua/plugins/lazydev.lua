@@ -1,17 +1,13 @@
 return {
-	{
-		"folke/lazydev.nvim",
-		dependencies = {
-			"hrsh7th/nvim-cmp",
-		},
-		ft = "lua", -- only load on lua files
-		opts = {
-			library = {
-				-- See the configuration section for more details
-				-- Load luvit types when the `vim.uv` word is found
-				{ path = "luvit-meta/library", words = { "vim%.uv" } },
-			},
-		},
-		{ "Bilal2453/luvit-meta", lazy = true },
-	},
+  {
+    "folke/lazydev.nvim",
+    ft = "lua", -- Load only for Lua files.
+    opts = {
+      library = {
+        -- Load the luvit types when the word `vim.uv` is found.
+        { path = "luvit-meta/library", words = { "vim%.uv" } },
+      },
+    },
+  },
+  { "Bilal2453/luvit-meta", lazy = true },
 }

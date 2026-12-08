@@ -34,11 +34,8 @@ return {
       vim.lsp.config("lua_ls", {
         settings = {
           Lua = {
-            diagnostics = {
-              globals = { "vim" }, -- Recognise 'vim' global
-            },
+            -- lazydev.nvim supplies the Neovim runtime types and the `vim` global.
             workspace = {
-              library = vim.api.nvim_get_runtime_file("", true),
               checkThirdParty = false,
             },
             telemetry = {
@@ -48,14 +45,14 @@ return {
         },
       })
       vim.lsp.config("terraformls", {
-        cmd = { "terraform-ls", "serve", "2>/dev/null" }, -- Suppress stderr
+        -- Use a shell so that the redirect suppresses stderr.
+        cmd = { "sh", "-c", "exec terraform-ls serve 2>/dev/null" },
       })
       vim.lsp.config("pyright", {
         root_markers = { "pyproject.toml", "setup.py", ".git" },
       })
 
       require("mason-lspconfig").setup({
-        automatic_installation = true,
         ensure_installed = {
           "lua_ls",
           "rust_analyzer",
