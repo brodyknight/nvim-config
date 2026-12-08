@@ -5,11 +5,11 @@ map("v", ">", ">gv", { desc = "Indent right and reselect" })
 map("v", "<", "<gv", { desc = "Indent left and reselect" })
 
 -- buffers
-map("n", "<leader>x", ":bd<CR>", { silent = true, desc = "Close current buffer" })
+map("n", "<leader>bd", ":bd<CR>", { silent = true, desc = "Close current buffer" })
 
 -- Conform.nvim
 map("n", "<leader>fm", function()
-  require("conform").format { lsp_fallback = true }
+  require("conform").format({ lsp_format = "fallback" })
 end, { desc = "general format file" })
 
 -- telescope.nvim
@@ -19,17 +19,18 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "telescope help 
 map("n", "<leader>ma", "<cmd>Telescope marks<CR>", { desc = "telescope find marks" })
 map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "telescope find oldfiles" })
 map("n", "<leader>fz", "<cmd>Telescope current_buffer_fuzzy_find<CR>", { desc = "telescope find in current buffer" })
-map("n", "<leader>cm", "<cmd>Telescope git_commits<CR>", { desc = "telescope git commits" })
+map("n", "<leader>gc", "<cmd>Telescope git_commits<CR>", { desc = "telescope git commits" })
 map("n", "<leader>gt", "<cmd>Telescope git_status<CR>", { desc = "telescope git status" })
 map("n", "<leader>pt", "<cmd>Telescope terms<CR>", { desc = "telescope pick hidden term" })
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "telescope find files" })
+map("n", "<leader>fk", "<cmd>Telescope keymaps<CR>", { desc = "telescope find keymaps" })
 map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "telescope document symbols" })
 map("n", "<leader>fS", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", { desc = "telescope workspace symbols" })
 
 -- toggle-checkbox.nvim
-map("n", "<leader>tt", ":lua require('toggle-checkbox').toggle()<CR>")
+map("n", "<leader>tt", ":lua require('toggle-checkbox').toggle()<CR>", { silent = true, desc = "Toggle markdown checkbox" })
 
--- nvim-tree.lua
+-- toggleterm.nvim
 map("n", "<leader>\\", "<cmd>ToggleTerm<cr>", { desc = "Toggle terminal" })
 
 -- window navigation

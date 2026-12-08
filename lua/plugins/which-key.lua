@@ -3,13 +3,15 @@ return {
   event = "VeryLazy",
   opts = {
     spec = {
+      { "<leader>b", group = "Buffer" },
+      { "<leader>c", group = "Code" },
       { "<leader>f", group = "Find" },
       { "<leader>g", group = "Git" },
-      { "<leader>c", group = "Code" },
-      { "<leader>x", group = "Diagnostics" },
-      { "<leader>t", group = "Toggle" },
       { "<leader>m", group = "Marks" },
       { "<leader>p", group = "Pick" },
+      { "<leader>s", group = "Search" },
+      { "<leader>t", group = "Toggle" },
+      { "<leader>x", group = "Diagnostics" },
     },
   },
   keys = {
