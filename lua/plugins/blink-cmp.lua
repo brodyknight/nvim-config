@@ -4,7 +4,7 @@ return {
     "rafamadriz/friendly-snippets",
     "fang2hou/blink-copilot",
   },
-  version = "v0.*",
+  version = "1.*",
   event = { "InsertEnter" },
   opts = {
     keymap = {
@@ -18,7 +18,6 @@ return {
       ["<C-f>"] = { "scroll_documentation_down", "fallback" },
     },
     appearance = {
-      use_nvim_cmp_as_default = true,
       nerd_font_variant = "mono",
     },
     sources = {
@@ -30,31 +29,17 @@ return {
           score_offset = 100,
           async = true,
         },
-        lsp = {
-          name = "LSP",
-          enabled = true,
-          module = "blink.cmp.sources.lsp",
-          score_offset = 90,
-        },
-        path = {
-          name = "Path",
-          enabled = true,
-          module = "blink.cmp.sources.path",
-          score_offset = 3,
-        },
-        snippets = {
-          name = "Snippets",
-          enabled = true,
-          module = "blink.cmp.sources.snippets",
-          score_offset = 80,
-        },
-        buffer = {
-          name = "Buffer",
-          enabled = true,
-          module = "blink.cmp.sources.buffer",
-          score_offset = -3,
-        },
+        -- The built-in providers keep their default settings, except for the score.
+        lsp = { score_offset = 90 },
+        path = { score_offset = 3 },
+        snippets = { score_offset = 80 },
+        buffer = { score_offset = -3 },
       },
+    },
+    -- Show the signature of the function at the cursor.
+    signature = {
+      enabled = true,
+      window = { border = "single" },
     },
     completion = {
       accept = {
