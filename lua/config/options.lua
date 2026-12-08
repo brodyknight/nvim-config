@@ -13,7 +13,7 @@ opt.autoindent = true		-- Copy indent from current line when starting new one
 opt.smartindent = true		-- Smart autoindenting when starting a new line
 
 -- Line wrapping
-opt.wrap = false		-- Enable line wrapping
+opt.wrap = false		-- Disable line wrapping
 opt.breakindent = true		-- Enable break indent
 opt.linebreak = true		-- Wrap lines at convenient points
 
@@ -45,7 +45,7 @@ opt.swapfile = false            -- Don't create swapfile
 opt.backup = false              -- Don't create backup file
 opt.undofile = true            	-- Enable persistent undo
 opt.undodir = vim.fn.expand('~/.local/share/nvim/undodir') -- Set undodir
-opt.updatetime = 50             -- Faster completion
+opt.updatetime = 50             -- Delay in ms before CursorHold fires
 opt.timeoutlen = 300            -- Time to wait for a mapped sequence to complete (in milliseconds)
 opt.completeopt = "menuone,noselect" -- Better completion experience
 opt.mouse = "a"                 -- Enable mouse mode
